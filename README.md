@@ -1,15 +1,10 @@
-# Portfólio Comercial — Narosco × Ôxips
+# Ôxips — Site Modelo da Marca & Plano Estratégico Narosco
 
-Aplicação web estática de apresentação comercial da **Narosco** para a marca **Ôxips — Fábrica Artesanal de Chips Naturais** (`@oxips_`).
+Publicado em `oxips.narosco.com` via `JhonatanF/oxips-narosco` (GitHub Pages + DNS GoDaddy).
 
-## O que está incluído
-- **Diagnóstico visual e operacional:** Pontos fortes do `@oxips_` versus gargalos de conversão manual no Direct.
-- **Loja Express Demonstrativa:** Catálogo interativo com seletor de praça (`Catende`, `Caruaru`, `Recife`, `Maceió`), atalhos de 1 clique, carrinho lateral e geração de pedido formatado para o Agente WhatsApp da Narosco.
-- **Estratégia de Expansão Regional (B2B):** Plano por corredores geográficos no Nordeste, funil automatizado de captação de lojistas, scripts copiáveis por nicho e simulador de receita recorrente.
-- **Simulador de Agente IA:** Demonstração interativa de respostas determinísticas para pedidos B2C e lojistas B2B.
-
-## Como visualizar localmente
-Abra `index.html` diretamente no navegador ou sirva a pasta via HTTP estático (ex.: `npx serve .` ou `python -m http.server`).
+## Estrutura em dois modos
+- **Site da Marca Ôxips (padrão):** Experiência de marca e loja express com fotos da linha de chips, seletor de praça (`Catende`, `Caruaru`, `Recife`, `Maceió`), pedido em até 3 cliques, seção *"Ôxips combina com"*, *"O povo disse"* e *"Onde estamos"*.
+- **Plano Narosco (Parceiros & IA):** Diagnóstico comercial do `@oxips_`, estratégia de expansão regional B2B por corredores no Nordeste, scripts copiáveis, simulador de receita B2B e simulador de agente WhatsApp 24/7.
 
 ## Nota sobre dados demonstrativos
-Sabores, gramaturas, preços e taxas de entrega exibidos na loja-demo são ilustrativos para apresentação comercial e devem ser substituídos pela tabela oficial da Ôxips antes da publicação em produção.
+Sabores, gramaturas, preços e depoimentos na vitrine-modelo são ilustrativos para apresentação comercial e devem ser substituídos pela tabela oficial e prints reais da Ôxips na entrada em produção.

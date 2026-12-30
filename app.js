@@ -2,22 +2,26 @@ const CITY_ROUTES = {
   Catende: {
     fee: 5,
     freeThreshold: 60,
-    info: 'Rota Catende: entrega local no mesmo dia (R$ 5,00 · grátis acima de R$ 60,00) ou retirada sem taxa na fábrica.'
+    info: 'Rota Catende: entrega local no mesmo dia (R$ 5,00 · grátis acima de R$ 60,00) ou retirada sem taxa na fábrica.',
+    pdvDetail: 'Produção local em Catende (Mata Sul): retire direto na fábrica sem frete ou receba no mesmo dia pelo atendimento rápido no WhatsApp.'
   },
   Caruaru: {
     fee: 8,
     freeThreshold: 75,
-    info: 'Rota Caruaru: entregas programadas no Agreste (R$ 8,00 · grátis acima de R$ 75,00) + pontos de venda parceiros.'
+    info: 'Rota Caruaru: entregas programadas no Agreste (R$ 8,00 · grátis acima de R$ 75,00) + pontos de venda parceiros.',
+    pdvDetail: 'Atendimento ativo em Caruaru: entrega agendada pela rota do Agreste ou retirada em empórios parceiros sinalizados no destaque "Onde estamos".'
   },
   Recife: {
     fee: 10,
     freeThreshold: 90,
-    info: 'Rota Recife: entrega metropolitana em 24h (R$ 10,00 · grátis acima de R$ 90,00) ou retirada em empórios parceiros.'
+    info: 'Rota Recife: entrega metropolitana em 24h (R$ 10,00 · grátis acima de R$ 90,00) ou retirada em empórios parceiros.',
+    pdvDetail: 'Região Metropolitana do Recife: peça aqui para entrega rápida ou retire em empórios e adegas parceiras na Zona Norte e Zona Sul.'
   },
   Maceió: {
     fee: 12,
     freeThreshold: 100,
-    info: 'Rota Maceió: entrega semanal Litoral Sul/Orla (R$ 12,00 · grátis acima de R$ 100,00) e reposição para lojistas.'
+    info: 'Rota Maceió: entrega semanal Litoral Sul/Orla (R$ 12,00 · grátis acima de R$ 100,00) e reposição para lojistas.',
+    pdvDetail: 'Rota Maceió ativa: pedidos individuais consolidados na rota semanal de Alagoas e abastecimento de pontos na orla e empórios naturais.'
   }
 };
 
@@ -29,20 +33,22 @@ const PRODUCTS = [
     weight: '90g',
     tag: 'Mais pedido',
     price: 12.9,
-    description: 'Lâminas finas e crocantes preparadas artesanalmente, sem conservantes nem aromatizantes artificiais.',
-    color: '#E5A018',
-    labelBg: '#D95D1E'
+    image: './assets/chip-banana.jpg',
+    imageAlt: 'Pacote transparente de chips dourados de banana-da-terra com selo laranja',
+    description: 'Lâminas finas e crocantes preparadas em pequenos lotes, com toque leve de sal marinho e zero conservantes.',
+    pairing: 'Crocância clássica · Sem aromatizantes'
   },
   {
     id: 'macaxeira',
     name: 'Chips de Macaxeira Crocante',
     category: 'chips',
     weight: '90g',
-    tag: 'Sabor regional',
+    tag: 'Raiz nordestina',
     price: 11.9,
-    description: 'Raiz selecionada com toque leve de sal marinho, ideal para acompanhar pastas, guacamole ou lanches rápidos.',
-    color: '#F0C75E',
-    labelBg: '#2F5630'
+    image: './assets/chip-raizes.jpg',
+    imageAlt: 'Chips crocantes de macaxeira e raízes artesanais em tigela de cerâmica',
+    description: 'Fatia leve e sequinha que não quebra na pasta. Vai muito bem com guacamole, requeijão de corte ou café.',
+    pairing: 'Ideal com pastas e guacamole'
   },
   {
     id: 'batata-doce',
@@ -51,9 +57,10 @@ const PRODUCTS = [
     weight: '90g',
     tag: 'Linha natural',
     price: 13.5,
-    description: 'Corte artesanal com ervas finas naturais, textura firme e sabor adocicado equilibrado.',
-    color: '#C8743A',
-    labelBg: '#6B3420'
+    image: './assets/chip-raizes.jpg',
+    imageAlt: 'Chips naturais de batata-doce roxa e macaxeira com ervas finas',
+    description: 'Contraste natural entre o doce suave da batata roxa e ervas secas selecionadas.',
+    pairing: 'Lanche limpo · Zero corantes'
   },
   {
     id: 'banana-paprica',
@@ -62,31 +69,34 @@ const PRODUCTS = [
     weight: '90g',
     tag: 'Para petiscar',
     price: 13.5,
-    description: 'Levemente defumado com páprica natural — destaque nos encontros com amigos e harmonização com bebidas.',
-    color: '#D95D1E',
-    labelBg: '#9B340E'
+    image: './assets/chip-banana.jpg',
+    imageAlt: 'Chips artesanais dourados de banana-da-terra temperados com páprica',
+    description: 'Sabor marcante com páprica defumada natural — pensado para acompanhar cerveja artesanal e tábuas.',
+    pairing: 'Harmoniza com bebidas e drinks'
   },
   {
     id: 'combo-vinho',
     name: 'Combo Noite do Vinho & Amigas',
     category: 'combos',
     weight: '4 pacotes (360g)',
-    tag: 'Inspirado nos Reels',
+    tag: 'Sucesso nos Reels',
     price: 46.0,
-    description: 'Seleção pronta para receber em casa: 2 Bananas Sal Marinho, 1 Macaxeira e 1 Páprica Defumada na sacola kraft.',
-    color: '#E5A018',
-    labelBg: '#1F1916'
+    image: './assets/combo-vinho.jpg',
+    imageAlt: 'Mesa com taças de vinho, guacamole e chips artesanais na sacola kraft',
+    description: 'Kit pronto para receber em casa: 2 Bananas Sal Marinho, 1 Macaxeira e 1 Páprica Defumada na sacola kraft Ôxips.',
+    pairing: 'Pronto para servir · Economia no combo'
   },
   {
     id: 'caixa-b2b',
-    name: 'Caixa Degustação Lojista B2B',
+    name: 'Caixa Expositora Lojista B2B',
     category: 'b2b',
     weight: '24 pacotes (90g)',
-    tag: 'Para revendedores',
+    tag: 'Atacado / Parceiros',
     price: 192.0,
-    description: 'Mix sortido de alto giro (R$ 8,00/un. no atacado) com display kraft e material de ponto de venda.',
-    color: '#2F5630',
-    labelBg: '#D95D1E'
+    image: './assets/caixa-b2b.jpg',
+    imageAlt: 'Caixa expositora em papel kraft abastecida com chips artesanais no balcão',
+    description: 'Mix sortido de alto giro (R$ 8,00/un.) com expositor de balcão em kraft e divulgação da sua loja no @oxips_.',
+    pairing: 'Margem sugerida de 38% a 42%'
   }
 ];
 
@@ -96,10 +106,10 @@ const REGIONS = {
     summary: 'Aproveita a proximidade direta da fábrica em Catende para validar densidade de pontos de venda com frete enxuto e reposição rápida.',
     points: [
       'Alvos prioritários: empórios regionais, lojas de produtos naturais, delicatessens e cafeterias de fim de semana em Gravatá e Caruaru.',
-      'Argumento-chave: produto artesanal produzido na Mata Sul/Agreste pernambucano, giro rápido no caixa e apoio no destaque "Onde estamos".',
-      'Operação Narosco: rota fixa semanal automatizada avisando os lojistas 48h antes da saída do veículo para consolidar pedidos.'
+      'Argumento-chave: produto artesanal da Mata Sul/Agreste pernambucano, giro rápido no caixa e apoio no destaque "Onde estamos".',
+      'Operação Narosco: rota fixa semanal automatizada avisando os lojistas 48h antes da saída do veículo.'
     ],
-    offer: 'Kit de entrada: Caixa mista de 24 pacotes + reposição programada a cada 15 dias.',
+    offer: 'Kit de entrada: Caixa expositora de 24 pacotes + reposição quinzenal.',
     targetPartners: '15 a 25 lojas',
     margin: '38% a 45%'
   },
@@ -108,10 +118,10 @@ const REGIONS = {
     summary: 'Principal polo de consumo saudável e encontros sociais — conectado diretamente ao posicionamento de Reels como "Ôxips combina com vinho".',
     points: [
       'Alvos prioritários: adegas/wine bars, empórios saudáveis em Casa Forte, Graças, Espinheiro e Boa Viagem, além de minimercados de condomínio.',
-      'Argumento-chave: alternativa limpa aos salgadinhos ultraprocessados para harmonizar com vinhos, cervejas artesanais e tábuas.',
-      'Operação Narosco: agente B2C no WhatsApp redireciona quem pede 1 ou 2 pacotes urgentes para o empório parceiro mais próximo.'
+      'Argumento-chave: alternativa limpa aos salgadinhos ultraprocessados para harmonizar com vinhos e tábuas.',
+      'Operação Narosco: agente B2C no WhatsApp redireciona quem quer entrega imediata para o empório parceiro do bairro.'
     ],
-    offer: 'Entrada com teste de 15 dias em adegas + post collab de ativação no bairro.',
+    offer: 'Teste de 15 dias em adegas + post collab de ativação no bairro.',
     targetPartners: '20 a 35 lojas',
     margin: '35% a 42%'
   },
@@ -121,7 +131,7 @@ const REGIONS = {
     points: [
       'Alvos prioritários: conveniências de orla (Ponta Verde, Pajuçara, Jatiúca), pousadas boutique, beach clubs e lojas de gastronomia nordestina.',
       'Argumento-chave: snack leve com identidade nordestina autêntica, fácil de transportar e sem conservantes artificiais.',
-      'Operação Narosco: consolidação automática de pedidos B2B + B2C antes da rota semanal para reduzir custo logístico por pacote.'
+      'Operação Narosco: consolidação automática de pedidos B2B + B2C antes da rota semanal para diluir frete.'
     ],
     offer: 'Lote inicial de 24 ou 48 pacotes com display de balcão em papel kraft.',
     targetPartners: '12 a 20 lojas',
@@ -129,13 +139,13 @@ const REGIONS = {
   },
   nordeste: {
     title: 'Corredor 4: Expansão Nordeste (Campina Grande · João Pessoa · Natal · Aracaju)',
-    summary: 'Próxima onda escalável usando a base da Narosco em Campina Grande - PB como cabeça de ponte para testar novas capitais sem abrir filial.',
+    summary: 'Próxima onda escalável usando a base da Narosco em Campina Grande - PB como ponte para testar novas capitais sem abrir filial.',
     points: [
-      'Alvos prioritários: redes de empórios regionais, distribuidores de alimentos naturais e cafeterias universitárias/executivas.',
+      'Alvos prioritários: redes de empórios regionais, distribuidores de alimentos naturais e cafeterias.',
       'Argumento-chave: validação prévia em 4 cidades de PE/AL e atendimento digital pronto para gerar demanda local para o lojista.',
-      'Operação Narosco: prospecção ativa automatizada por cidade via Google Maps + envio de caixa amostra apenas para leads pré-qualificados.'
+      'Operação Narosco: prospecção ativa por cidade via Google Maps + envio de caixa amostra apenas para leads qualificados.'
     ],
-    offer: 'Programa Pioneiro Regional: exclusividade inicial por bairro para os 5 primeiros parceiros da cidade.',
+    offer: 'Programa Pioneiro Regional: exclusividade inicial por bairro para os 5 primeiros parceiros.',
     targetPartners: '30+ lojas',
     margin: '35% a 45%'
   }
@@ -146,7 +156,7 @@ const PARTNER_SCRIPTS = {
 
 Vi o trabalho do [Nome do Empório] e notei que vocês valorizam snacks limpos, sem conservantes nem aromatizantes artificiais.
 
-Preparamos uma Caixa Degustação B2B (24 pacotes sortidos de banana-da-terra, macaxeira e batata-doce) com margem de até 42% e divulgação do seu ponto no nosso Instagram (@oxips_).
+Preparamos uma Caixa Expositora B2B (24 pacotes sortidos de banana-da-terra, macaxeira e batata-doce) com margem de até 42% e divulgação do seu ponto no nosso Instagram (@oxips_).
 
 Posso te enviar nossa tabela rápida de atacado por aqui para você avaliar sem compromisso?`,
   adega: `Oi, [Nome]! Tudo bem? Aqui é da Ôxips (chips artesanais naturais do Nordeste).
@@ -177,7 +187,7 @@ const SIMULATOR_SCENARIOS = {
     { from: 'user', text: 'Tenho um empório na Ponta Verde em Maceió e queria revender Ôxips.' },
     {
       from: 'bot',
-      text: `Que massa! Adoramos novos parceiros em Maceió 📦\n\nPara lojistas trabalhamos com a Caixa Degustação B2B (24 pacotes de 90g sortidos — sem conservantes):\n• Valor atacado: R$ 192,00 (R$ 8,00/un.)\n• Margem sugerida na prateleira: 38% a 42%\n• Bônus: sua loja entra no nosso destaque "Onde estamos" + post collab.\n\nQual o nome do seu empório para eu gerar a tabela completa e já reservar na próxima rota de Maceió?`
+      text: `Que massa! Adoramos novos parceiros em Maceió 📦\n\nPara lojistas trabalhamos com a Caixa Expositora B2B (24 pacotes de 90g sortidos — sem conservantes):\n• Valor atacado: R$ 192,00 (R$ 8,00/un.)\n• Margem sugerida na prateleira: 38% a 42%\n• Bônus: sua loja entra no nosso destaque "Onde estamos" + post collab.\n\nQual o nome do seu empório para eu gerar a tabela completa e já reservar na próxima rota de Maceió?`
     }
   ],
   'caruaru-pdv': [
@@ -190,7 +200,9 @@ const SIMULATOR_SCENARIOS = {
 };
 
 const state = {
+  view: 'brand',
   city: 'Catende',
+  locationTab: 'Catende',
   category: 'all',
   payment: 'pix',
   cart: {}
@@ -200,18 +212,21 @@ function formatBRL(value) {
   return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 }
 
-function buildBagSvg(accentColor, labelColor) {
-  return `
-    <svg viewBox="0 0 96 96" fill="none" aria-hidden="true">
-      <rect x="20" y="10" width="56" height="76" rx="10" fill="#FFFDF8" stroke="#D8C9B5" stroke-width="2"/>
-      <path d="M24 18h48" stroke="#E4D8C8" stroke-width="2" stroke-dasharray="3 3"/>
-      <circle cx="38" cy="64" r="9" fill="${accentColor}" opacity="0.88"/>
-      <circle cx="52" cy="67" r="10" fill="${accentColor}"/>
-      <circle cx="60" cy="58" r="8" fill="#F4C14E"/>
-      <rect x="26" y="25" width="44" height="24" rx="6" fill="${labelColor}"/>
-      <text x="48" y="41" text-anchor="middle" fill="#FFFDF8" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="10">ÔXIPS</text>
-    </svg>
-  `;
+function switchView(nextView) {
+  state.view = nextView === 'narosco' ? 'narosco' : 'brand';
+  const brandPane = document.getElementById('view-brand');
+  const naroscoPane = document.getElementById('view-narosco');
+
+  brandPane.hidden = state.view !== 'brand';
+  naroscoPane.hidden = state.view !== 'narosco';
+
+  document.querySelectorAll('.mode-btn').forEach((btn) => {
+    const active = btn.dataset.view === state.view;
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-selected', active ? 'true' : 'false');
+  });
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function renderProducts() {
@@ -234,14 +249,14 @@ function renderProducts() {
 
       return `
         <article class="product-card">
-          <div class="product-art">
-            ${buildBagSvg(product.color, product.labelBg)}
+          <div class="product-media">
+            <img src="${product.image}" alt="${product.imageAlt}" width="640" height="480" loading="lazy" />
             <span class="product-tag">${product.tag}</span>
           </div>
           <div class="product-body">
             <h3>${product.name}</h3>
             <p class="product-desc">${product.description}</p>
-            <p class="product-meta">${product.weight} · Sem conservantes artificiais</p>
+            <p class="product-meta">${product.weight} · ${product.pairing}</p>
             <div class="product-footer">
               <span class="product-price">${formatBRL(product.price)}</span>
               ${actionHtml}
@@ -253,14 +268,29 @@ function renderProducts() {
     .join('');
 }
 
+function renderLocationPanel(cityKey) {
+  state.locationTab = cityKey;
+  const route = CITY_ROUTES[cityKey];
+  document.getElementById('location-panel').innerHTML = `
+    <strong>${cityKey}</strong>
+    <p>${route.pdvDetail}</p>
+    <p><em>${route.info}</em></p>
+  `;
+  document.querySelectorAll('.loc-btn').forEach((btn) => {
+    btn.classList.toggle('is-active', btn.dataset.loc === cityKey);
+  });
+}
+
 function updateCityUI() {
   const route = CITY_ROUTES[state.city];
   document.getElementById('city-route-info').textContent = route.info;
   document.getElementById('drawer-city-label').textContent = `Praça selecionada: ${state.city}`;
   document.getElementById('cart-city-name').textContent = state.city;
+  document.getElementById('floating-bag-city').textContent = `Entrega: ${state.city}`;
   document.querySelectorAll('.city-btn').forEach((btn) => {
     btn.classList.toggle('is-active', btn.dataset.city === state.city);
   });
+  renderLocationPanel(state.city);
 }
 
 function getCartEntries() {
@@ -276,7 +306,17 @@ function getCartEntries() {
 function renderCart() {
   const entries = getCartEntries();
   const totalCount = entries.reduce((sum, item) => sum + item.qty, 0);
+  const subtotal = entries.reduce((sum, { product, qty }) => sum + product.price * qty, 0);
+
   document.getElementById('cart-count').textContent = totalCount;
+
+  const floatingBar = document.getElementById('floating-bag-bar');
+  if (totalCount > 0 && state.view === 'brand') {
+    floatingBar.hidden = false;
+    document.getElementById('floating-bag-summary').textContent = `${totalCount} ${totalCount === 1 ? 'item' : 'itens'} · ${formatBRL(subtotal)}`;
+  } else {
+    floatingBar.hidden = true;
+  }
 
   const container = document.getElementById('cart-items-container');
   const footer = document.getElementById('cart-footer');
@@ -284,8 +324,8 @@ function renderCart() {
   if (entries.length === 0) {
     container.innerHTML = `
       <div class="empty-cart">
-        <strong>Seu carrinho está vazio</strong>
-        <p>Adicione qualquer sabor ou use um dos atalhos de 1 clique na vitrine para testar o checkout.</p>
+        <strong>Sua sacola está vazia</strong>
+        <p>Adicione qualquer pacote ou use um atalho rápido na vitrine para testar o pedido em 3 cliques.</p>
       </div>
     `;
     footer.hidden = true;
@@ -314,7 +354,6 @@ function renderCart() {
     )
     .join('');
 
-  const subtotal = entries.reduce((sum, { product, qty }) => sum + product.price * qty, 0);
   const route = CITY_ROUTES[state.city];
   const freeShippingReached = subtotal >= route.freeThreshold;
   const shipping = freeShippingReached ? 0 : route.fee;
@@ -379,8 +418,7 @@ function applyQuickKit(kitKey) {
 
 function renderRegion(regionKey) {
   const region = REGIONS[regionKey];
-  const panel = document.getElementById('region-detail-panel');
-  panel.innerHTML = `
+  document.getElementById('region-detail-panel').innerHTML = `
     <div>
       <h3>${region.title}</h3>
       <p class="region-summary">${region.summary}</p>
@@ -439,8 +477,7 @@ function updateCalculator() {
 
 function renderSimulator(simKey) {
   const messages = SIMULATOR_SCENARIOS[simKey];
-  const chatLog = document.getElementById('sim-chat-log');
-  chatLog.innerHTML = messages
+  document.getElementById('sim-chat-log').innerHTML = messages
     .map((m) => `<div class="chat-bubble ${m.from}">${m.text}</div>`)
     .join('');
 
@@ -487,7 +524,7 @@ function buildProposalSummary() {
     `- Marca artesanal forte e 4 praças ativas (Catende, Caruaru, Recife e Maceió), mas sem link na bio e dependendo 100% de pedidos manuais no Direct.`,
     ``,
     `2. Entregáveis recomendados:`,
-    `- Loja Express com carrinho em 3 cliques e checkout direto no WhatsApp por cidade.`,
+    `- Site oficial da marca Ôxips com pedido em 3 cliques e checkout direto no WhatsApp por cidade.`,
     `- Agente IA 24/7 com tabela determinística de preços (B2C + B2B) e fechamento via PIX.`,
     `- Máquina de captação de parceiros regionais (empórios, adegas, cafeterias e conveniências).`,
     `- Agente de Social Media (bboost) com aprovação em 1 clique para manter consistência semanal.`,
@@ -515,12 +552,33 @@ document.addEventListener('DOMContentLoaded', () => {
   updateCalculator();
   renderSimulator('b2c-noite');
 
+  document.querySelectorAll('[data-view], [data-switch-view]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.view || btn.dataset.switchView;
+      switchView(target);
+      renderCart();
+    });
+  });
+
+  document.getElementById('hero-b2b-jump').addEventListener('click', () => {
+    state.category = 'b2b';
+    document.querySelectorAll('.cat-btn').forEach((b) => {
+      b.classList.toggle('is-active', b.dataset.category === 'b2b');
+    });
+    renderProducts();
+    document.getElementById('vitrine').scrollIntoView({ behavior: 'smooth' });
+  });
+
   document.querySelectorAll('.city-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       state.city = btn.dataset.city;
       updateCityUI();
       renderCart();
     });
+  });
+
+  document.querySelectorAll('.loc-btn').forEach((btn) => {
+    btn.addEventListener('click', () => renderLocationPanel(btn.dataset.loc));
   });
 
   document.querySelectorAll('.cat-btn').forEach((btn) => {
@@ -562,6 +620,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   document.getElementById('open-cart-btn').addEventListener('click', openDrawer);
+  document.getElementById('floating-open-cart').addEventListener('click', openDrawer);
   document.getElementById('close-cart-btn').addEventListener('click', closeDrawer);
   document.getElementById('cart-backdrop').addEventListener('click', closeDrawer);
 
